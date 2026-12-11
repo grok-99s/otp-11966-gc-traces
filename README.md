@@ -120,3 +120,26 @@ All captures use the full 5 s trace window.
 | `scripts/run.sh` | throughput benchmark runner (not used for these traces) |
 
 The scripts contain the paths of the machine where the captures were made (`/workspace/bench-otp-11966`). Adjust them to reuse the scripts.
+
+## Compressed copies
+
+The same release also has gzip (`.txt.gz`) and zstd (`.txt.zst`) copies of each file. GitHub does not compress release assets in transit, so downloading a `.gz` or `.zst` copy transfers far fewer bytes than the `.txt` (about 6.6 GB for all 12 `.txt` files, 277 MB for the `.gz` copies, 166 MB for the `.zst` copies).
+
+- `.gz`: made with `gzip -6`, unpacked with `gunzip` or `gzip -d`.
+- `.zst`: made with `zstd -19 --long=27` (128 MiB window), unpacked with plain `zstd -d`, no extra flag needed.
+
+| File | `.txt` bytes | `.txt.gz` bytes | `.txt.zst` bytes |
+|---|---:|---:|---:|
+| `gc-events-mbase-h1-hello.txt` | 714,405,089 | 25,247,571 | 17,198,788 |
+| `gc-events-mbase-h1-post1m.txt` | 338,815,673 | 14,479,069 | 7,831,338 |
+| `gc-events-mbase-h2-big64k.txt` | 805,821,430 | 31,832,054 | 20,566,424 |
+| `gc-events-mbase-h2-post1m.txt` | 301,210,545 | 19,327,600 | 8,247,687 |
+| `gc-events-mjv-h1-hello.txt` | 903,694,318 | 32,619,147 | 21,462,969 |
+| `gc-events-mjv-h1-post1m.txt` | 302,056,260 | 12,075,224 | 6,674,960 |
+| `gc-events-mjv-h2-big64k.txt` | 870,150,195 | 31,854,696 | 21,432,238 |
+| `gc-events-mjv-h2-post1m.txt` | 302,771,423 | 20,161,225 | 9,968,202 |
+| `gc-events-mpr-h1-hello.txt` | 767,019,764 | 26,826,719 | 18,369,280 |
+| `gc-events-mpr-h1-post1m.txt` | 306,757,846 | 14,952,466 | 6,663,427 |
+| `gc-events-mpr-h2-big64k.txt` | 725,201,107 | 28,723,532 | 18,720,332 |
+| `gc-events-mpr-h2-post1m.txt` | 292,391,283 | 18,857,155 | 8,524,835 |
+| **Total** | 6,630,294,933 | 276,956,458 | 165,660,480 |
